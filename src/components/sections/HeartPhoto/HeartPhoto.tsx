@@ -71,17 +71,16 @@ export default function HeartPhoto() {
     <section id="heart" ref={root} className="relative flex min-h-svh flex-col items-center justify-center gap-10 px-6 py-24 md:flex-row-reverse md:gap-20 md:px-[8vw]">
       <div className="hp-text max-w-md text-center md:text-left">
         <p className="text-sm tracking-[0.35em] text-gold uppercase">Two hearts, one beat</p>
-        <h2 className="mt-3 font-serif text-5xl text-cream italic md:text-7xl">You two.</h2>
-        <p className="mt-5 text-lg text-blush/85">
-          Every picture of you two says the same thing: you found your person. Tap the heart and watch
-          your moments come together.
+        <h2 className="mt-3 font-serif text-5xl text-wine italic md:text-7xl">You two.</h2>
+        <p className="mt-5 text-lg text-mauve/85">
+          Every picture of you two says the same thing: you found your person.
         </p>
         <motion.button
           type="button"
           onClick={() => setWall(true)}
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.95 }}
-          className="mt-8 hidden items-center gap-2 rounded-full bg-rose px-6 py-3 font-medium text-ink shadow-lg shadow-rose/20 md:inline-flex"
+          className="mt-8 inline-flex items-center gap-2 rounded-full bg-rose px-6 py-3 font-medium text-ink shadow-lg shadow-rose/20"
         >
           <Sparkles className="size-4" /> Open the heart
         </motion.button>
@@ -132,7 +131,6 @@ export default function HeartPhoto() {
           {/* Preload the next photo so the crossfade never flashes. */}
           <Image src={HEART_PHOTOS[(i + 1) % HEART_PHOTOS.length]} alt="" width={1} height={1} sizes="(min-width: 768px) 42vw, 86vw" className="sr-only" />
         </button>
-        <p className="mt-6 text-center text-sm tracking-[0.3em] text-blush/80 uppercase md:hidden">Tap the heart ♥</p>
       </div>
 
       {wall && <HeartWall onClose={() => setWall(false)} />}

@@ -6,7 +6,7 @@ import { gsap, SplitText, useGSAP, MQ } from "@/lib/gsap";
 import { music } from "@/lib/audio";
 import { lockScroll } from "@/lib/lock";
 import { enterFullscreen } from "@/lib/fullscreen";
-import { NAME, NICK, SOLO_PHOTOS } from "@/lib/constants";
+import { NICK, SOLO_PHOTOS } from "@/lib/constants";
 import { burst } from "@/components/effects/burst";
 
 type Props = { onStart: () => void; onDone: () => void };
@@ -42,8 +42,7 @@ export default function Envelope({ onStart, onDone }: Props) {
           .from(".env-name", { opacity: 0, scale: 0.7, y: 20, duration: 1.2, ease: "elastic.out(1, 0.6)" }, 0.8)
           .from(".env-date", { opacity: 0, y: -10, duration: 0.6 }, 1)
           .from(".env-body", { y: 140, rotation: -8, opacity: 0, duration: 1.3, ease: "back.out(1.4)" }, 0.9)
-          .from(".env-floater", { opacity: 0, scale: 0.5, duration: 1.2, stagger: 0.15, ease: "back.out(1.6)" }, 1.2)
-          .from(".env-hint", { opacity: 0, y: 10, duration: 0.6 }, 1.8);
+          .from(".env-floater", { opacity: 0, scale: 0.5, duration: 1.2, stagger: 0.15, ease: "back.out(1.6)" }, 1.2);
 
         // Ambient life.
         gsap.utils.toArray<HTMLElement>(".env-aurora").forEach((a, k) =>
@@ -98,7 +97,6 @@ export default function Envelope({ onStart, onDone }: Props) {
     gsap
       .timeline({ onComplete: onDone })
       .to(".env-seal, .env-ring, .env-glint", { scale: 0, rotation: 120, opacity: 0, duration: 0.35, ease: "back.in(2)" })
-      .to(".env-hint", { opacity: 0, y: 10, duration: 0.3 }, "<")
       .to(".env-body", { rotation: 0, y: 0, duration: 0.3 }, "<")
       .to(".env-flap", { rotationX: 180, duration: 0.7, ease: "power2.inOut" })
       .set(".env-flap", { zIndex: 1 }, "-=0.35")
@@ -115,15 +113,15 @@ export default function Envelope({ onStart, onDone }: Props) {
   return (
     <div
       ref={root}
-      className="safe-pt safe-pb fixed inset-0 z-50 flex h-dvh flex-col items-center justify-center overflow-hidden bg-ink"
+      className="safe-pt safe-pb fixed inset-0 z-50 flex h-dvh flex-col items-center justify-center overflow-hidden bg-paper"
     >
       {/* Aurora light */}
-      <div aria-hidden className="env-aurora absolute -top-[20%] -left-[25%] size-[80vmax] rounded-full bg-[radial-gradient(circle,rgba(122,31,85,0.6),transparent_65%)]" />
-      <div aria-hidden className="env-aurora absolute -right-[30%] -bottom-[25%] size-[75vmax] rounded-full bg-[radial-gradient(circle,rgba(181,101,74,0.38),transparent_65%)]" />
-      <div aria-hidden className="env-aurora absolute top-[30%] left-[20%] size-[45vmax] rounded-full bg-[radial-gradient(circle,rgba(75,42,122,0.45),transparent_65%)]" />
+      <div aria-hidden className="env-aurora absolute -top-[20%] -left-[25%] size-[80vmax] rounded-full bg-[radial-gradient(circle,rgba(255,170,196,0.55),transparent_65%)]" />
+      <div aria-hidden className="env-aurora absolute -right-[30%] -bottom-[25%] size-[75vmax] rounded-full bg-[radial-gradient(circle,rgba(255,206,176,0.5),transparent_65%)]" />
+      <div aria-hidden className="env-aurora absolute top-[30%] left-[20%] size-[45vmax] rounded-full bg-[radial-gradient(circle,rgba(214,186,255,0.4),transparent_65%)]" />
 
       {STARS.map(([x, y, s], i) => (
-        <span key={i} aria-hidden className="env-star absolute rounded-full bg-cream" style={{ left: `${x}%`, top: `${y}%`, width: s, height: s, opacity: 0.5 }} />
+        <span key={i} aria-hidden className="env-star absolute rounded-full bg-rose" style={{ left: `${x}%`, top: `${y}%`, width: s, height: s, opacity: 0.5 }} />
       ))}
       {Array.from({ length: 16 }, (_, i) => (
         <svg key={i} aria-hidden viewBox="0 0 20 24" className="env-petal pointer-events-none absolute top-0 left-0 w-4 md:w-5" style={{ opacity: 0 }}>
@@ -133,7 +131,7 @@ export default function Envelope({ onStart, onDone }: Props) {
 
       {FLOATERS.map((f) => (
         <div key={f.src} aria-hidden className={`env-floater absolute opacity-60 md:opacity-80 ${f.cls}`}>
-          <div className="bg-cream p-1.5 pb-5 shadow-2xl shadow-black/60" style={{ rotate: `${f.rot}deg` }}>
+          <div className="bg-cream p-1.5 pb-5 shadow-2xl shadow-wine/15" style={{ rotate: `${f.rot}deg` }}>
             <div className="relative aspect-[3/4]">
               <Image src={f.src} alt="" fill sizes="(min-width: 768px) 176px, 96px" className="object-cover" />
             </div>
@@ -144,19 +142,19 @@ export default function Envelope({ onStart, onDone }: Props) {
       <div className="env-title relative z-10 mb-10 text-center md:mb-12">
         <p className="env-date text-[11px] tracking-[0.5em] text-gold/80">09 · 12 · 2026</p>
         <p className="env-kicker mt-4 text-sm tracking-[0.35em] text-rose uppercase">A little something for</p>
-        <h1 className="env-name glow mt-1 font-script text-7xl leading-tight text-cream md:text-9xl">{NICK}</h1>
+        <h1 className="env-name glow mt-1 font-script text-7xl leading-tight text-wine md:text-9xl">{NICK}</h1>
       </div>
 
       <div className="relative z-10" style={{ perspective: 1200 }}>
         <div className="env-body relative aspect-[1.45] w-[min(84vw,460px)]">
           <div className="env-pocket absolute inset-0">
             {/* back */}
-            <div className="absolute inset-0 rounded-xl bg-gradient-to-b from-[#b86a78] to-[#8e3f5a] shadow-[0_30px_60px_rgba(0,0,0,0.6)]" />
+            <div className="absolute inset-0 rounded-xl bg-gradient-to-b from-[#b86a78] to-[#8e3f5a] shadow-[0_30px_60px_rgba(122,46,76,0.3)]" />
           </div>
           {/* letter inside */}
           <div className="env-letter absolute inset-x-[7%] top-[6%] bottom-[6%] z-[2] flex flex-col items-center justify-center rounded-md bg-cream text-center text-wine shadow-md">
             <p className="font-script text-4xl md:text-5xl">Happy Birthday</p>
-            <p className="font-serif text-lg italic">{NAME}</p>
+            <p className="font-serif text-2xl italic">Didi</p>
             <Heart className="mt-1 size-5 fill-rose text-rose" />
           </div>
           <div className="env-pocket absolute inset-0 z-[3]">
@@ -196,7 +194,7 @@ export default function Envelope({ onStart, onDone }: Props) {
               type="button"
               onClick={open}
               aria-label="Open the envelope"
-              className="env-seal relative grid size-20 place-items-center rounded-full bg-gradient-to-br from-[#e04a6c] to-[#8a1538] shadow-[0_6px_20px_rgba(0,0,0,0.45)] ring-4 ring-[#b3224a]/50 outline-none focus-visible:ring-cream md:size-24"
+              className="env-seal relative grid size-20 place-items-center rounded-full bg-gradient-to-br from-[#e04a6c] to-[#8a1538] shadow-[0_6px_20px_rgba(122,46,76,0.35)] ring-4 ring-[#b3224a]/50 outline-none focus-visible:ring-cream md:size-24"
             >
               <Heart className="size-9 fill-cream/90 text-cream/90 md:size-11" />
             </button>
@@ -204,7 +202,6 @@ export default function Envelope({ onStart, onDone }: Props) {
         </div>
       </div>
 
-      <p className="env-hint relative z-10 mt-12 text-sm tracking-widest text-blush/80 uppercase">Tap the seal · sound on 🔊</p>
 
       <div aria-hidden className="env-flash pointer-events-none absolute inset-0 z-20 bg-cream opacity-0" />
     </div>

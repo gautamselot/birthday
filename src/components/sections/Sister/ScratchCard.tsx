@@ -95,9 +95,9 @@ export default function ScratchCard() {
     <section ref={root} className="relative px-6 py-24 text-center">
       <div className="sc-head">
         <p className="text-sm tracking-[0.35em] text-gold uppercase">A gift from me</p>
-        <h2 className="mt-3 font-serif text-4xl text-cream italic md:text-6xl">Scratch to reveal</h2>
+        <h2 className="mt-3 font-serif text-4xl text-wine italic md:text-6xl">Scratch to reveal</h2>
       </div>
-      <div className="sc-card relative mx-auto mt-10 aspect-[1.6] w-full max-w-md overflow-hidden rounded-3xl shadow-2xl shadow-black/60">
+      <div className="sc-card relative mx-auto mt-10 aspect-[1.6] w-full max-w-md overflow-hidden rounded-3xl shadow-2xl shadow-wine/15">
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 border-2 border-dashed border-wine/40 bg-cream p-6 text-wine">
           <Ticket className="size-8 text-rose" />
           <p className="text-xs font-semibold tracking-[0.3em] uppercase">Lifetime coupon</p>
@@ -106,7 +106,7 @@ export default function ScratchCard() {
         </div>
         <canvas ref={canvas} aria-label="Scratch card: drag to scratch" className="absolute inset-0 size-full cursor-crosshair touch-none" />
       </div>
-      <p className="mt-6 h-6 text-blush/80">{revealed ? "Redeemable any time. Yes, even at 3 a.m." : "Rub the gold with your finger"}</p>
+      <p className="mt-6 h-6 text-mauve/80">{revealed && "Redeemable any time. Yes, even at 3 a.m."}</p>
     </section>
   );
 }

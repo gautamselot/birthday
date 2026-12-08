@@ -73,15 +73,15 @@ export default function FightMeter() {
     <section ref={root} className="relative px-6 py-24 text-center">
       <div className="fm-head">
         <p className="text-sm tracking-[0.35em] text-gold uppercase">Siblings, honestly</p>
-        <h2 className="mt-3 font-serif text-4xl text-cream italic md:text-6xl">Slide it to the truth</h2>
+        <h2 className="mt-3 font-serif text-4xl text-wine italic md:text-6xl">Slide it to the truth</h2>
       </div>
       <div className="fm-face mx-auto mt-10 text-7xl md:text-8xl" aria-hidden>
         {mood.face}
       </div>
-      <p className="mt-4 h-16 font-serif text-2xl text-blush italic md:text-3xl" aria-live="polite">
+      <p className="mt-4 h-16 font-serif text-2xl text-mauve italic md:text-3xl" aria-live="polite">
         {mood.text}
       </p>
-      <div className="fm-track relative mx-auto mt-6 h-16 w-full max-w-xl rounded-full border border-white/10 bg-plum/80 p-1.5 shadow-inner">
+      <div className="fm-track relative mx-auto mt-6 h-16 w-full max-w-xl rounded-full border border-rose/25 bg-plum/80 p-1.5 shadow-inner">
         <div className="fm-fill absolute inset-1.5 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#7a4b8c] via-rose to-gold opacity-70" />
         <div
           role="slider"
@@ -95,7 +95,7 @@ export default function FightMeter() {
           🥊
         </div>
       </div>
-      <div className="mx-auto mt-3 flex max-w-xl justify-between text-xs tracking-[0.2em] text-blush/60 uppercase">
+      <div className="mx-auto mt-3 flex max-w-xl justify-between text-xs tracking-[0.2em] text-mauve/60 uppercase">
         <span>Fights</span>
         <span>Love</span>
       </div>

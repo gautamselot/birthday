@@ -44,7 +44,7 @@ export default function Fireworks({ className = "" }: { className?: string }) {
       ctx.globalCompositeOperation = "destination-out";
       ctx.fillStyle = "rgba(0,0,0,0.22)";
       ctx.fillRect(0, 0, w, h);
-      ctx.globalCompositeOperation = "lighter";
+      ctx.globalCompositeOperation = "source-over";
       if (now > next) {
         next = now + 550 + Math.random() * 700;
         parts.push({ x: w * (0.15 + Math.random() * 0.7), y: h, vx: (Math.random() - 0.5) * 1.5, vy: -(h / 70 + Math.random() * 3), life: 1, hue: 40, rocket: true, ty: h * (0.15 + Math.random() * 0.3) });
@@ -63,7 +63,7 @@ export default function Fireworks({ className = "" }: { className?: string }) {
           p.vx *= 0.985;
           p.life -= 0.012;
         }
-        ctx.fillStyle = `hsla(${p.hue} 90% 70% / ${p.life})`;
+        ctx.fillStyle = `hsla(${p.hue} 85% 62% / ${p.life})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.rocket ? 2 : 1.8, 0, Math.PI * 2);
         ctx.fill();

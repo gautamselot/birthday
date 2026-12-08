@@ -68,14 +68,13 @@ export default function GuidingLight() {
       <div
         aria-hidden
         className="gl-dark pointer-events-none absolute top-0 left-0 size-[240vmax]"
-        style={{ background: "radial-gradient(circle at center, transparent 0, transparent 7vmax, rgba(18,7,15,0.55) 10vmax, rgba(18,7,15,0.97) 16vmax)" }}
+        style={{ background: "radial-gradient(circle at center, transparent 0, transparent 7vmax, rgba(255,240,244,0.6) 10vmax, rgba(255,244,246,0.96) 16vmax)" }}
       />
-      <div className="gl-copy pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/70 to-transparent px-6 pt-32 pb-16 text-center md:pb-24">
+      <div className="gl-copy pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-paper via-paper/80 to-transparent px-6 pt-32 pb-16 text-center md:pb-24">
         <p className="gl-line text-sm tracking-[0.35em] text-gold uppercase">My big sister · my second mother</p>
-        <h2 className="gl-line mx-auto mt-3 max-w-3xl font-serif text-4xl text-cream italic md:text-7xl">
+        <h2 className="gl-line mx-auto mt-3 max-w-3xl font-serif text-4xl text-wine italic md:text-7xl">
           You&apos;ve been my guiding light through the years.
         </h2>
-        <p className="gl-line mt-4 text-sm tracking-[0.2em] text-blush/70 uppercase">Move your finger or cursor to find her</p>
       </div>
     </section>
   );

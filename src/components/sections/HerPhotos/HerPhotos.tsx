@@ -2,7 +2,7 @@
 import { useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { gsap, useGSAP, MQ } from "@/lib/gsap";
-import { NICK, WALL_PHOTOS } from "@/lib/constants";
+import { NICK, WALL_CAPTIONS, WALL_PHOTOS } from "@/lib/constants";
 import Lightbox from "@/components/ui/Lightbox";
 import SwipeDeck from "./SwipeDeck";
 
@@ -47,8 +47,7 @@ export default function HerPhotos() {
     <section id="her" ref={root} className="relative overflow-hidden py-24">
       <div className="hp2-head px-6 text-center">
         <p className="text-sm tracking-[0.35em] text-gold uppercase">Starring</p>
-        <h2 className="mt-3 font-serif text-5xl text-cream italic md:text-7xl">{NICK}, in frames</h2>
-        <p className="mx-auto mt-4 max-w-md text-blush/80">Swipe the photos away, or tap the heart if you love one.</p>
+        <h2 className="mt-3 font-serif text-5xl text-wine italic md:text-7xl">{NICK}, in frames</h2>
       </div>
 
       <div className="deck-wrap mt-12">
@@ -56,9 +55,9 @@ export default function HerPhotos() {
       </div>
 
       <div className="wall-head mt-28 px-6 text-center">
-        <p className="text-sm tracking-[0.35em] text-gold uppercase">Rewind</p>
-        <h2 className="mt-3 font-serif text-5xl text-cream italic md:text-7xl">Little moments, big memories</h2>
-        <p className="mx-auto mt-4 max-w-md text-blush/80">Family, friends, trips and silly days. Tap any photo.</p>
+        <p className="text-sm tracking-[0.35em] text-gold uppercase">Didi &amp; me</p>
+        <h2 className="mt-3 font-serif text-5xl text-wine italic md:text-7xl">Little moments, big memories</h2>
+        <p className="mx-auto mt-4 max-w-md text-mauve">Her and me, through the years. The fights, the trips, the laughs, and all the silly days in between.</p>
       </div>
 
       <div className="wall mx-auto mt-14 grid max-w-7xl grid-cols-3 gap-2.5 px-2.5 md:grid-cols-5 md:gap-5 md:px-10">
@@ -70,10 +69,12 @@ export default function HerPhotos() {
                 type="button"
                 onClick={() => setOpen(i)}
                 aria-label={`Open memory ${i + 1}`}
-                className="wall-item group relative aspect-[3/4] overflow-hidden rounded-xl border border-white/10 bg-plum shadow-lg shadow-black/40 md:rounded-2xl"
+                className="wall-item group block bg-cream p-1 pb-0 shadow-lg shadow-wine/15 md:p-2 md:pb-0"
               >
-                <Image src={src} alt="A memory" fill sizes="(min-width: 768px) 19vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
-                <span className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+                <span className="relative block aspect-[3/4] overflow-hidden bg-plum">
+                  <Image src={src} alt={`Didi and me: ${WALL_CAPTIONS[i % WALL_CAPTIONS.length]}`} fill sizes="(min-width: 768px) 19vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                </span>
+                <span className="block truncate py-1 text-center font-script text-sm text-wine md:py-2 md:text-xl">{WALL_CAPTIONS[i % WALL_CAPTIONS.length]}</span>
               </button>
             ))}
           </div>

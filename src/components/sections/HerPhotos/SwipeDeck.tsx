@@ -44,7 +44,7 @@ export default function SwipeDeck() {
             return (
               <motion.div
                 key={id}
-                className="absolute inset-0 cursor-grab touch-pan-y bg-cream p-2.5 pb-14 shadow-2xl shadow-black/50 active:cursor-grabbing"
+                className="absolute inset-0 cursor-grab touch-pan-y bg-cream p-2.5 pb-14 shadow-2xl shadow-wine/15 active:cursor-grabbing"
                 style={{ zIndex: VISIBLE + 1 - depth }}
                 initial={false}
                 animate={
@@ -77,7 +77,7 @@ export default function SwipeDeck() {
           whileTap={{ scale: 0.85 }}
           onClick={() => throwTop(-1)}
           aria-label="Skip photo"
-          className="grid size-12 place-items-center rounded-full border border-white/15 bg-plum/70 text-cream"
+          className="grid size-12 place-items-center rounded-full border border-rose/25 bg-plum/70 text-wine"
         >
           <X className="size-5" />
         </motion.button>
@@ -96,7 +96,7 @@ export default function SwipeDeck() {
         >
           <Heart className="size-7 fill-ink" />
         </motion.button>
-        <p className="w-12 text-sm text-blush/70 tabular-nums">
+        <p className="w-12 text-sm text-mauve/70 tabular-nums">
           {(seen % SOLO_PHOTOS.length) + 1}/{SOLO_PHOTOS.length}
         </p>
       </div>

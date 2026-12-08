@@ -86,8 +86,7 @@ export default function Videos() {
         <p className="inline-flex items-center gap-2 text-sm tracking-[0.35em] text-gold uppercase">
           <Clapperboard className="size-4" /> Now showing
         </p>
-        <h2 className="mt-3 font-serif text-5xl text-cream italic md:text-7xl">Moments in motion</h2>
-        <p className="mx-auto mt-4 max-w-md text-blush/80">Drag to spin the reel. Tap a clip to watch it on the big screen.</p>
+        <h2 className="mt-3 font-serif text-5xl text-wine italic md:text-7xl">Moments in motion</h2>
         <div aria-hidden className="mx-auto mt-6 flex w-fit gap-2">
           {Array.from({ length: 14 }, (_, i) => (
             <span key={i} className="vr-bulb size-2 rounded-full bg-gold shadow-[0_0_8px_#e9c08a]" />

@@ -1,5 +1,5 @@
 "use client";
-const COLORS = ["#f2a7b8", "#ffd9e0", "#e9c08a", "#fff4ec", "#ff6f91", "#c39bd3"];
+const COLORS = ["#ec8aa5", "#ff6f91", "#e9b45a", "#b39ddb", "#80cbc4", "#f7a072"];
 
 /** One-shot confetti burst on a temporary full-screen canvas. No-op for reduced motion. */
 export function fireConfetti(origin = { x: 0.5, y: 0.5 }, count = 160) {

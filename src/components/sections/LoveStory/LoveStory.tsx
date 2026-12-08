@@ -43,14 +43,13 @@ export default function LoveStory() {
     <section id="story" ref={root} className="relative px-5 py-24 md:px-10">
       <div className="ls-head text-center">
         <p className="text-sm tracking-[0.35em] text-gold uppercase">A love story</p>
-        <h2 className="mt-3 font-serif text-5xl text-cream italic md:text-7xl">
+        <h2 className="mt-3 font-serif text-5xl text-wine italic md:text-7xl">
           {NICK} <span className="font-script text-rose not-italic">&amp;</span> her person
         </h2>
-        <p className="mx-auto mt-4 max-w-md text-blush/80">Scroll the story. Tap any photo to see it big.</p>
       </div>
 
       <div className="ls-track relative mx-auto mt-16 max-w-5xl">
-        <div aria-hidden className="absolute top-0 left-[18px] h-full w-0.5 bg-white/10 md:left-1/2 md:-ml-px">
+        <div aria-hidden className="absolute top-0 left-[18px] h-full w-0.5 bg-rose/15 md:left-1/2 md:-ml-px">
           <div className="ls-line h-full w-full origin-top rounded-full bg-gradient-to-b from-gold to-rose shadow-[0_0_10px_#f2a7b8]" />
         </div>
         <div className="ls-dot absolute top-0 left-[19px] z-10 -translate-x-1/2 -translate-y-1/2 md:left-1/2">
@@ -61,13 +60,13 @@ export default function LoveStory() {
           const right = k % 2 === 1;
           return (
             <div key={ch.title} className={`ls-ch relative mb-24 pl-12 last:mb-0 md:grid md:grid-cols-2 md:gap-16 md:pl-0`}>
-              <span className="ls-pill absolute top-1 left-[19px] z-10 size-4 -translate-x-1/2 rounded-full border-2 border-gold bg-ink md:left-1/2" />
+              <span className="ls-pill absolute top-1 left-[19px] z-10 size-4 -translate-x-1/2 rounded-full border-2 border-gold bg-cream md:left-1/2" />
               <div className={`ls-txt ${right ? "md:order-2 md:pl-8" : "md:pr-8 md:text-right"}`}>
                 <p className="inline-flex items-center gap-2 rounded-full border border-gold/40 px-3 py-1 text-xs tracking-[0.25em] text-gold uppercase">
                   {k === 1 && <Gem className="ls-gem size-3.5" />} {ch.when}
                 </p>
-                <h3 className="mt-3 font-serif text-3xl text-cream italic md:text-5xl">{ch.title}</h3>
-                <p className="mt-3 text-blush/85 md:text-lg">{ch.text}</p>
+                <h3 className="mt-3 font-serif text-3xl text-wine italic md:text-5xl">{ch.title}</h3>
+                <p className="mt-3 text-mauve/85 md:text-lg">{ch.text}</p>
                 {k === STORY.length - 1 && <Countdown />}
               </div>
               <div className={`relative mt-8 h-64 md:mt-0 md:h-80 ${right ? "md:order-1" : ""}`}>
@@ -79,7 +78,7 @@ export default function LoveStory() {
                       type="button"
                       onClick={() => setOpen(idx)}
                       aria-label="Open photo"
-                      className="ls-photo absolute top-0 w-[44%] bg-cream p-1.5 pb-6 shadow-xl shadow-black/50 transition-transform duration-300 hover:z-10 hover:scale-110 md:w-[42%]"
+                      className="ls-photo absolute top-0 w-[44%] bg-cream p-1.5 pb-6 shadow-xl shadow-wine/15 transition-transform duration-300 hover:z-10 hover:scale-110 md:w-[42%]"
                       data-rot={(j - 1) * 8}
                       style={{ left: `${j * 28}%`, marginTop: j === 1 ? 0 : 24 }}
                     >
@@ -117,7 +116,7 @@ function Countdown() {
     return () => clearInterval(id);
   }, []);
   return (
-    <p className="mt-5 inline-block rounded-2xl bg-gradient-to-r from-rose/20 to-gold/20 px-4 py-3 font-serif text-xl text-cream">
+    <p className="mt-5 inline-block rounded-2xl bg-gradient-to-r from-rose/20 to-gold/20 px-4 py-3 font-serif text-xl text-wine">
       {left ? `${left} to go 💍` : "Countdown to February is on 💍"}
     </p>
   );

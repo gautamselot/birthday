@@ -38,8 +38,7 @@ export default function StoodUp() {
     <section ref={root} className="relative px-6 py-24">
       <div className="su-head text-center">
         <p className="text-sm tracking-[0.35em] text-gold uppercase">Be it my fault or not</p>
-        <h2 className="mt-3 font-serif text-4xl text-cream italic md:text-6xl">You always stood up for me</h2>
-        <p className="mt-4 text-blush/80">Tap each card.</p>
+        <h2 className="mt-3 font-serif text-4xl text-wine italic md:text-6xl">You always stood up for me</h2>
       </div>
       <div className="su-grid mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-3 md:gap-8">
         {STOOD_UP.map((c, k) => (
@@ -53,9 +52,9 @@ export default function StoodUp() {
             style={{ perspective: 900 }}
           >
             <span className="su-inner preserve-3d relative block size-full">
-              <span className="backface-hidden absolute inset-0 grid place-items-center rounded-3xl border border-white/10 bg-gradient-to-br from-plum to-wine p-6 font-serif text-2xl text-cream italic shadow-xl md:text-3xl">
+              <span className="backface-hidden absolute inset-0 grid place-items-center rounded-3xl border border-rose/25 bg-gradient-to-br from-cream to-blush p-6 font-serif text-2xl text-wine italic shadow-xl md:text-3xl">
                 {c.front}
-                <span className="absolute bottom-4 text-xs tracking-[0.3em] text-blush/60 not-italic uppercase">tap</span>
+                <span aria-hidden className="absolute bottom-4 text-rose not-italic">♥</span>
               </span>
               <span className="backface-hidden absolute inset-0 grid place-items-center rounded-3xl bg-gradient-to-br from-rose to-gold p-6 text-ink shadow-xl" style={{ transform: "rotateY(180deg)" }}>
                 <span className="flex flex-col items-center gap-3">

@@ -143,7 +143,7 @@ export default function Cake() {
         <div className="absolute inset-x-[18%] -top-[68px] flex justify-between">
           {Array.from({ length: CANDLES }, (_, k) => (
             <span key={k} className="cake-candle relative h-[70px] w-3 rounded-sm bg-[repeating-linear-gradient(135deg,#fff4ec_0_6px,#f2a7b8_6px_12px)]">
-              <span className="cake-smoke pointer-events-none absolute -top-8 left-1/2 size-5 -translate-x-1/2 rounded-full bg-white/40 opacity-0 blur-sm" />
+              <span className="cake-smoke pointer-events-none absolute -top-8 left-1/2 size-5 -translate-x-1/2 rounded-full bg-mauve/30 opacity-0 blur-sm" />
               <span className="cake-flame absolute -top-7 left-1/2 h-7 w-4 -translate-x-1/2 origin-bottom rounded-[50%_50%_45%_45%/65%_65%_35%_35%] bg-[radial-gradient(circle_at_50%_75%,#fff7c2_0%,#ffc94a_40%,#ff7a1a_75%,transparent_76%)] shadow-[0_0_24px_8px_rgba(255,180,60,0.45)]" />
               {!blown && [0, 1, 2].map((j) => (
                 <span key={j} className="cake-spark absolute size-1 rounded-full bg-[#fff7c2]" style={{ top: -30 - j * 6, left: j % 2 ? -6 : 14 }} />
@@ -167,29 +167,29 @@ export default function Cake() {
           <Drips color="#c9748e" />
           <p className="absolute inset-x-0 bottom-3 text-center font-serif text-sm tracking-[0.4em] text-wine/70 uppercase">9 · 12</p>
         </div>
-        <div className="cake-tier mx-auto h-4 w-[110%] -translate-x-[4.5%] rounded-full bg-gradient-to-b from-gold to-[#a8834f] shadow-xl shadow-black/50" />
+        <div className="cake-tier mx-auto h-4 w-[110%] -translate-x-[4.5%] rounded-full bg-gradient-to-b from-gold to-[#a8834f] shadow-xl shadow-wine/15" />
       </div>
 
       <div className="cake-copy w-full max-w-sm text-center md:text-left">
         <p className="text-sm tracking-[0.35em] text-gold uppercase">Make a wish</p>
-        <h2 className="mt-3 font-serif text-5xl text-cream italic md:text-6xl">{blown ? "Wish time ✨" : "Blow the candles"}</h2>
+        <h2 className="mt-3 font-serif text-5xl text-wine italic md:text-6xl">{blown ? "Wish time ✨" : "Blow the candles"}</h2>
 
         {(state === "waiting" || state === "asking") && (
-          <p className="mt-5 text-blush/85">
+          <p className="mt-5 text-mauve/85">
             Close your eyes, make a wish, and blow on your screen. The cake listens through your microphone just
             for this moment. Nothing is recorded or saved.
           </p>
         )}
         {state === "listening" && (
           <>
-            <p className="mt-5 text-lg text-blush/85">I&apos;m listening… blow now! 🌬️</p>
-            <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-white/10">
+            <p className="mt-5 text-lg text-mauve/85">I&apos;m listening… blow now! 🌬️</p>
+            <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-rose/15">
               <div ref={meter} className="h-full origin-left scale-x-0 rounded-full bg-gradient-to-r from-rose to-gold" />
             </div>
           </>
         )}
         {state === "countdown" && (
-          <p className="mt-5 text-blush/85">
+          <p className="mt-5 text-mauve/85">
             Close your eyes and make a wish…
             <span className="ml-3 font-serif text-5xl text-gold tabular-nums">{count}</span>
           </p>
@@ -197,7 +197,7 @@ export default function Cake() {
         {blown &&
           (!sent ? (
             <div className="cake-wish mt-5 flex flex-col gap-3">
-              <label htmlFor="wish" className="text-blush/85">
+              <label htmlFor="wish" className="text-mauve/85">
                 Whisper your wish to the stars (optional). It stays secret and is never saved.
               </label>
               <input
@@ -208,11 +208,11 @@ export default function Cake() {
                 maxLength={120}
                 placeholder="I wish…"
                 autoComplete="off"
-                className="rounded-2xl border border-white/15 bg-plum/70 px-4 py-3 text-cream placeholder:text-blush/40 focus:border-rose focus:outline-none"
+                className="rounded-2xl border border-rose/25 bg-plum/70 px-4 py-3 text-wine placeholder:text-mauve/40 focus:border-rose focus:outline-none"
               />
             </div>
           ) : (
-            <p className="mt-5 text-lg text-blush/85">Sent to the stars ⭐ May every wish come true.</p>
+            <p className="mt-5 text-lg text-mauve/85">Sent to the stars ⭐ May every wish come true.</p>
           ))}
         {state === "blown" && (
           <motion.button

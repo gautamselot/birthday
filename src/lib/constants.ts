@@ -23,6 +23,30 @@ export const WALL_PHOTOS = [
   41, 42, 43, 46, 47, 48, 66, 67, 79, 89, 91,
 ].map(img);
 
+/** Little captions under the wall photos (you and her). Cycles if there are more photos than captions. */
+export const WALL_CAPTIONS = [
+  "partners in crime",
+  "you & me, always",
+  "my first best friend",
+  "didi knows best",
+  "trouble × 2",
+  "core memory",
+  "same silly smile",
+  "remember this one?",
+  "my safe place",
+  "the good old days",
+  "still my hero",
+  "matching chaos",
+  "best day ever",
+  "little me, big sis",
+  "laughing again",
+  "home is her",
+  "that one trip",
+  "she's the boss",
+  "us, unfiltered",
+  "forever team",
+];
+
 export const HERO_PHOTO = img(49);
 
 const heart = (n: number) => `/images/Heart/${n}.jpg`;
@@ -62,9 +86,7 @@ export const REASONS = [
   "We fight like cats, but we can't live without each other.",
   "You're my big sister and my best friend.",
   "You've been like a mother to me, my second mother.",
-  "You'll be the most beautiful bride in February.",
   "You're the strongest woman I know, just like Mummy.",
-  "You'll always be my Chaitu, no matter what.",
 ];
 
 export const STOOD_UP = [

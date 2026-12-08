@@ -13,7 +13,7 @@ export default function MuteToggle() {
       whileTap={{ scale: 0.9 }}
       aria-label={on ? "Mute music" : "Play music"}
       aria-pressed={on}
-      className="pointer-events-auto grid size-12 place-items-center rounded-full border border-white/15 bg-plum/80 text-cream shadow-lg backdrop-blur-md"
+      className="pointer-events-auto grid size-12 place-items-center rounded-full border border-rose/25 bg-plum/80 text-wine shadow-lg backdrop-blur-md"
     >
       {on ? <Music className="size-5" /> : <VolumeX className="size-5" />}
     </motion.button>

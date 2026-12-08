@@ -108,18 +108,18 @@ export default function HeartWall({ onClose }: { onClose: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-label="Their photos, arranged in a heart"
-      className="safe-pt safe-pb fixed inset-0 z-50 flex h-dvh flex-col items-center justify-between overflow-hidden bg-ink/95 backdrop-blur-sm"
+      className="safe-pt safe-pb fixed inset-0 z-50 flex h-dvh flex-col items-center justify-between overflow-hidden bg-paper/95 backdrop-blur-sm"
     >
       <div className="hw-title flex w-full items-start justify-between px-5">
         <div>
           <p className="text-xs tracking-[0.35em] text-gold uppercase">You two</p>
-          <h3 className="font-serif text-3xl text-cream italic md:text-4xl">One heart</h3>
+          <h3 className="font-serif text-3xl text-wine italic md:text-4xl">One heart</h3>
         </div>
         <button
           type="button"
           onClick={close}
           aria-label="Close"
-          className="grid size-11 place-items-center rounded-full border border-white/15 bg-plum/70 text-cream"
+          className="grid size-11 place-items-center rounded-full border border-rose/25 bg-plum/70 text-wine"
         >
           <X className="size-5" />
         </button>
@@ -140,7 +140,7 @@ export default function HeartWall({ onClose }: { onClose: () => void }) {
                 whileHover={{ scale: 2.4 }}
                 transition={{ type: "spring", stiffness: 300, damping: 22 }}
                 aria-label={`View photo ${photo + 1}`}
-                className="relative block size-full overflow-hidden rounded-[3px] border border-cream/70 bg-plum shadow-md shadow-black/40"
+                className="relative block size-full overflow-hidden rounded-[3px] border border-white bg-plum shadow-md shadow-wine/15"
               >
                 <Image src={HEART_PHOTOS[photo]} alt="" fill sizes={`${thumb * 2}px`} className="object-cover" />
               </motion.button>
@@ -149,10 +149,7 @@ export default function HeartWall({ onClose }: { onClose: () => void }) {
         })}
       </div>
 
-      <p className="pb-2 text-xs tracking-[0.3em] text-blush/70 uppercase">
-        <span className="md:hidden">Tap</span>
-        <span className="hidden md:inline">Hover or click</span> any photo
-      </p>
+      <span className="pb-2" />
 
       {open !== null && <Lightbox photos={HEART_PHOTOS} index={open} onChange={setOpen} onClose={() => setOpen(null)} />}
     </div>

@@ -2,7 +2,7 @@
 import { gsap, reduced } from "@/lib/gsap";
 
 /** Physics burst of little glyphs from a screen point (hearts by default). */
-export function burst(x: number, y: number, { count = 14, glyphs = ["♥", "♡", "✦"], colors = ["#f2a7b8", "#ff6f91", "#e9c08a", "#fff4ec"] } = {}) {
+export function burst(x: number, y: number, { count = 14, glyphs = ["♥", "♡", "✦"], colors = ["#ec8aa5", "#ff6f91", "#e9b45a", "#b39ddb"] } = {}) {
   if (reduced()) return;
   for (let i = 0; i < count; i++) {
     const s = document.createElement("span");

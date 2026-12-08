@@ -7,6 +7,7 @@ import HerPhotos from "./sections/HerPhotos/HerPhotos";
 import LoveStory from "./sections/LoveStory/LoveStory";
 import HeartPhoto from "./sections/HeartPhoto/HeartPhoto";
 import Videos from "./sections/Videos/Videos";
+import CatchHearts from "./sections/Game/CatchHearts";
 import Sister from "./sections/Sister/Sister";
 import Balloons from "./sections/Balloons/Balloons";
 import Cake from "./sections/Cake/Cake";
@@ -17,6 +18,7 @@ import FullscreenToggle from "./ui/FullscreenToggle";
 import AutoScroll from "./ui/AutoScroll";
 import ScrollProgress from "./ui/ScrollProgress";
 import PointerTrail from "./effects/PointerTrail";
+import Ambient from "./effects/Ambient";
 
 export default function Experience() {
   // started: envelope tapped (music on, page mounts underneath). done: envelope gone.
@@ -31,6 +33,7 @@ export default function Experience() {
   return (
     <div className="grain">
       <PointerTrail />
+      <Ambient />
       {!done && <Envelope onStart={() => setStarted(true)} onDone={() => setDone(true)} />}
       {started && (
         <main className="relative overflow-x-clip">
@@ -39,6 +42,7 @@ export default function Experience() {
           <LoveStory />
           <HeartPhoto />
           <Videos />
+          <CatchHearts />
           <Sister />
           <Balloons />
           <Cake />

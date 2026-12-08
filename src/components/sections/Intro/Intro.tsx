@@ -2,16 +2,15 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { ChevronDown, Heart } from "lucide-react";
-import { gsap, SplitText, useGSAP, MQ, reduced } from "@/lib/gsap";
+import { gsap, SplitText, useGSAP, MQ } from "@/lib/gsap";
 import { HERO_PHOTO, NAME, NICK, SOLO_PHOTOS } from "@/lib/constants";
-import { fireConfetti } from "@/components/effects/confetti";
 
 const DELAY = 1.9; // starts while the envelope is flying away
 
 export default function Intro() {
   const root = useRef<HTMLElement>(null);
 
-  const { contextSafe } = useGSAP(
+  useGSAP(
     () => {
       const mm = gsap.matchMedia();
 
@@ -20,7 +19,7 @@ export default function Intro() {
         const tl = gsap.timeline({ delay: DELAY });
         tl.from(".intro-photo", { scale: 1.3, opacity: 0, duration: 1.8, ease: "power2.out" })
           .from(split.chars, { yPercent: 80, opacity: 0, rotation: 8, stagger: 0.05, duration: 0.8, ease: "back.out(2)" }, "-=1.2")
-          .to(".intro-name", { duration: 1.4, scrambleText: { text: NAME, chars: "♥✦CHAITLU", speed: 0.6, revealDelay: 0.3 } }, "-=0.5")
+          .to(".intro-name", { duration: 1.4, scrambleText: { text: "Didi", chars: "♥✦DIDI", speed: 0.6, revealDelay: 0.3 } }, "-=0.5")
           .from(".intro-nick", { y: 20, opacity: 0, duration: 0.6 }, "-=0.4")
           .from(".intro-date > *", { rotationX: -100, opacity: 0, transformOrigin: "50% 0%", stagger: 0.15, duration: 0.8, ease: "back.out(1.8)" }, "-=0.3")
           .from(".intro-sub", { y: 20, opacity: 0, duration: 0.8, stagger: 0.12 }, "-=0.4")
@@ -66,19 +65,12 @@ export default function Intro() {
       });
 
       mm.add(MQ.reduce, () => {
-        gsap.set(".intro-name", { textContent: NAME });
+        gsap.set(".intro-name", { textContent: "Didi" });
         gsap.from(".intro-fade", { opacity: 0, duration: 1, delay: 0.6, stagger: 0.2 });
       });
     },
     { scope: root },
   );
-
-  // Tap her name: confetti and a happy wiggle.
-  const celebrate = contextSafe((e: React.MouseEvent) => {
-    fireConfetti({ x: e.clientX / innerWidth, y: e.clientY / innerHeight }, 90);
-    if (!reduced())
-      gsap.fromTo(".intro-name", { rotation: -6, scale: 1.12 }, { rotation: 0, scale: 1, duration: 0.9, ease: "elastic.out(1.2, 0.3)" });
-  });
 
   return (
     <section id="home" ref={root} className="relative min-h-svh overflow-hidden md:flex md:items-center">
@@ -92,7 +84,7 @@ export default function Intro() {
       ))}
 
       <div className="intro-fade absolute inset-x-0 top-0 h-[66svh] md:inset-auto md:top-1/2 md:right-[7vw] md:h-[78svh] md:w-[min(38vw,500px)] md:-translate-y-1/2">
-        <div className="relative h-full w-full overflow-hidden [mask-image:linear-gradient(to_bottom,black_50%,transparent)] md:rounded-t-full md:rounded-b-3xl md:border md:border-gold/40 md:shadow-2xl md:shadow-black/50 md:[mask-image:none]">
+        <div className="relative h-full w-full overflow-hidden [mask-image:linear-gradient(to_bottom,black_50%,transparent)] md:rounded-t-full md:rounded-b-3xl md:border md:border-gold/40 md:shadow-2xl md:shadow-wine/15 md:[mask-image:none]">
           <Image src={HERO_PHOTO} alt={`${NAME} smiling in a sunlit garden`} fill preload sizes="(min-width: 768px) 38vw, 100vw" className="intro-photo object-cover object-top" />
         </div>
         <div className="intro-polaroid absolute -bottom-6 -left-24 hidden w-44 rotate-[-8deg] bg-cream p-2 pb-8 shadow-xl md:block">
@@ -109,19 +101,16 @@ export default function Intro() {
           <span className="rounded-lg bg-rose px-3 py-1 font-serif text-2xl font-bold tracking-widest text-ink shadow-lg md:text-3xl">DEC</span>
         </div>
         <p className="intro-hb intro-fade font-script text-[3.6rem] leading-none text-rose md:text-8xl lg:text-9xl">Happy Birthday</p>
-        <button type="button" onClick={celebrate} className="mt-3 w-fit text-left" aria-label={`${NAME}: tap to celebrate`}>
-          <h1 className="intro-name intro-fade gold-text font-serif text-6xl font-semibold tracking-tight italic md:text-8xl lg:text-[8.5rem]">
-            &nbsp;
-          </h1>
-        </button>
-        <p className="intro-nick intro-fade mt-1 font-script text-3xl text-blush md:text-4xl">our {NICK} ♥</p>
-        <p className="intro-sub intro-fade mt-4 max-w-md text-lg text-blush/85 md:text-xl">
+        <h1 aria-label="Didi" className="intro-name intro-fade gold-text mt-3 w-fit pr-3 font-serif text-7xl font-semibold tracking-tight italic md:text-8xl lg:text-[8.5rem]">
+          &nbsp;
+        </h1>
+        <p className="intro-nick intro-fade mt-1 font-script text-4xl text-rose md:text-5xl">our {NICK} ♥</p>
+        <p className="intro-sub intro-fade mt-4 max-w-md text-lg text-mauve/85 md:text-xl">
           The big sister, the guiding light, and this year the bride-to-be. Today is all about you.
         </p>
-        <p className="intro-sub intro-fade mt-3 text-xs tracking-[0.3em] text-gold uppercase">Tap her name · then scroll</p>
       </div>
 
-      <ChevronDown aria-hidden className="intro-hint absolute bottom-6 left-1/2 z-20 size-7 -translate-x-1/2 text-blush/80" />
+      <ChevronDown aria-hidden className="intro-hint absolute bottom-6 left-1/2 z-20 size-7 -translate-x-1/2 text-mauve/80" />
     </section>
   );
 }

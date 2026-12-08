@@ -49,7 +49,7 @@ export default function Letter() {
 
   return (
     <section id="letter" ref={root} className="relative px-4 py-24 md:py-32">
-      <article className="letter-paper relative mx-auto max-w-2xl rounded-sm bg-cream px-7 py-12 text-wine shadow-2xl shadow-black/60 md:px-16 md:py-20">
+      <article className="letter-paper relative mx-auto max-w-2xl rounded-sm bg-cream px-7 py-12 text-wine shadow-2xl shadow-wine/15 md:px-16 md:py-20">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-40"

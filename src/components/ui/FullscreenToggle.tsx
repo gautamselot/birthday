@@ -16,7 +16,7 @@ export default function FullscreenToggle() {
       initial={{ opacity: 0, scale: 0.6 }}
       animate={{ opacity: 1, scale: 1 }}
       aria-label="Go full screen"
-      className="pointer-events-auto grid size-12 place-items-center rounded-full border border-white/15 bg-plum/80 text-cream shadow-lg backdrop-blur-md"
+      className="pointer-events-auto grid size-12 place-items-center rounded-full border border-rose/25 bg-plum/80 text-wine shadow-lg backdrop-blur-md"
     >
       <Maximize className="size-5" />
     </motion.button>

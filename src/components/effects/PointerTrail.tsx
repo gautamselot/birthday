@@ -1,11 +1,12 @@
 "use client";
 import { useEffect } from "react";
 import { gsap, reduced } from "@/lib/gsap";
+import { burst } from "./burst";
 
 const GLYPHS = ["♥", "✦", "✧", "♡", "✨"];
-const COLORS = ["#f2a7b8", "#ffd9e0", "#e9c08a", "#fff4ec"];
+const COLORS = ["#ec8aa5", "#ff6f91", "#e9b45a", "#b39ddb"];
 
-/** Little hearts and sparkles that follow the finger or cursor everywhere on the page. */
+/** Little hearts and sparkles that follow the finger or cursor, and a celebration pop on every tap. */
 export default function PointerTrail() {
   useEffect(() => {
     if (reduced()) return;
@@ -41,11 +42,15 @@ export default function PointerTrail() {
         },
       );
     };
+    const onTap = (e: PointerEvent) => {
+      if ((e.target as Element).closest("input, textarea, canvas, video")) return;
+      burst(e.clientX, e.clientY, { count: 12, glyphs: ["♥", "✦", "✿", "★", "♡", "✧"], colors: ["#ec8aa5", "#ff6f91", "#e9b45a", "#b39ddb", "#80cbc4"] });
+    };
     window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("pointerdown", onMove, { passive: true });
+    window.addEventListener("pointerdown", onTap, { passive: true });
     return () => {
       window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerdown", onMove);
+      window.removeEventListener("pointerdown", onTap);
       layer.remove();
     };
   }, []);
