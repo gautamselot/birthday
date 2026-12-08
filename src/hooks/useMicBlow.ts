@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef } from "react";
+import { takeAudioContext } from "@/lib/audio";
 
 const CALIBRATE_MS = 600; // listen to the room first, so a noisy room doesn't trigger instantly
 const SUSTAIN_MS = 350; // a blow must last this long (a word or a clap won't)
@@ -30,7 +31,7 @@ export function useMicBlow(onBlow: () => void) {
         audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
       });
       if (id !== run.current) return stream.getTracks().forEach((t) => t.stop()); // stopped while asking
-      const ctx = new AudioContext();
+      const ctx = takeAudioContext();
       await ctx.resume();
       const analyser = ctx.createAnalyser();
       analyser.fftSize = 1024;

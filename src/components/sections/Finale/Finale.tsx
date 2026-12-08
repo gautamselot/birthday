@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { PartyPopper, RotateCcw } from "lucide-react";
 import { motion } from "motion/react";
 import { gsap, SplitText, useGSAP, MQ } from "@/lib/gsap";
-import { SISTER_NAME } from "@/lib/constants";
+import { FROM, NICK } from "@/lib/constants";
 import Fireworks from "@/components/effects/Fireworks";
 import { fireConfetti } from "@/components/effects/confetti";
 
@@ -33,13 +33,17 @@ export default function Finale() {
   );
 
   return (
-    <section ref={root} className="safe-pb relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 py-24 text-center">
+    <section id="finale" ref={root} className="safe-pb relative cursor-crosshair flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 py-24 text-center">
       <Fireworks className="absolute inset-0" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-wine/50 to-transparent" />
       <h2 className="fin-title relative font-script text-7xl leading-none text-rose md:text-[10rem]">Happy Birthday</h2>
-      <p className="fin-name glow relative mt-4 font-serif text-6xl font-semibold text-cream italic md:text-9xl">{SISTER_NAME}</p>
+      <p className="fin-name glow relative mt-4 font-serif text-6xl font-semibold text-cream italic md:text-9xl">{NICK}</p>
       <div className="fin-rest relative mt-8 flex flex-col items-center">
-        <p className="max-w-md text-lg text-blush/85">Here&apos;s to you, today and every day after. We love you endlessly. ♥</p>
+        <p className="max-w-md text-lg text-blush/85">
+          To my big sister, my guiding light, and the most beautiful bride-to-be. Happy birthday. I love you endlessly. ♥
+        </p>
+        <p className="mt-3 font-script text-3xl text-gold">{FROM}</p>
+        <p className="mt-6 text-xs tracking-[0.3em] text-blush/60 uppercase">Tap anywhere for fireworks</p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           <motion.button
             type="button"

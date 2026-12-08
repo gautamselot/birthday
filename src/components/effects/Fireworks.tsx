@@ -72,6 +72,17 @@ export default function Fireworks({ className = "" }: { className?: string }) {
       raf = requestAnimationFrame(frame);
     };
 
+    // Tap anywhere in the parent section (not on a button) to launch one there.
+    const host = canvas.parentElement!;
+    const onTap = (e: PointerEvent) => {
+      if ((e.target as Element).closest("button, a")) return;
+      const r = canvas.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const ty = e.clientY - r.top;
+      parts.push({ x, y: h, vx: 0, vy: -Math.max(6, (h - ty) / 38), life: 1, hue: 40, rocket: true, ty });
+    };
+    host.addEventListener("pointerdown", onTap);
+
     const io = new IntersectionObserver(([e]) => {
       cancelAnimationFrame(raf);
       if (e.isIntersecting) raf = requestAnimationFrame(frame);
@@ -81,6 +92,7 @@ export default function Fireworks({ className = "" }: { className?: string }) {
       cancelAnimationFrame(raf);
       io.disconnect();
       ro.disconnect();
+      host.removeEventListener("pointerdown", onTap);
     };
   }, []);
 

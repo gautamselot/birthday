@@ -1,15 +1,17 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
+import { lockScroll } from "@/lib/lock";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { ALL_PHOTOS } from "@/lib/constants";
 
-type Props = { index: number; onChange: (i: number) => void; onClose: () => void };
+type Props = { photos: string[]; index: number; onChange: (i: number) => void; onClose: () => void };
 
-export default function Lightbox({ index, onChange, onClose }: Props) {
-  const n = ALL_PHOTOS.length;
+export default function Lightbox({ photos, index, onChange, onClose }: Props) {
+  const n = photos.length;
   const go = (d: number) => onChange((index + d + n) % n);
+
+  useLayoutEffect(() => lockScroll(), []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -45,7 +47,7 @@ export default function Lightbox({ index, onChange, onClose }: Props) {
           }}
           onClick={(e) => e.stopPropagation()}
         >
-          <Image src={ALL_PHOTOS[index]} alt={`Photo ${index + 1}`} fill sizes="(min-width: 768px) 768px, 92vw" className="pointer-events-none object-contain" />
+          <Image src={photos[index]} alt={`Photo ${index + 1}`} fill sizes="(min-width: 768px) 768px, 92vw" className="pointer-events-none object-contain" />
         </motion.div>
       </AnimatePresence>
 

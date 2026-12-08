@@ -12,12 +12,25 @@ function sync() {
   listeners.forEach((l) => l());
 }
 
+let ctx: AudioContext | null = null;
+/**
+ * An AudioContext unlocked during the envelope tap. iOS only lets a context start inside a gesture,
+ * and the cake listens for a blow later without one. The mic hook takes it over and closes it.
+ */
+export function takeAudioContext() {
+  const c = ctx && ctx.state !== "closed" ? ctx : new AudioContext();
+  ctx = null;
+  return c;
+}
+
 export const music = {
   /** Call synchronously inside a tap/click handler (iOS requirement). */
   start() {
     if (!el) {
       el = new Audio("/audio/music.mp3");
       el.loop = true;
+      ctx = new AudioContext();
+      void ctx.resume();
     }
     wanted = true;
     sync();

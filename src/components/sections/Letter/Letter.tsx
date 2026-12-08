@@ -2,7 +2,7 @@
 import { useRef } from "react";
 import { Heart } from "lucide-react";
 import { gsap, SplitText, useGSAP, MQ } from "@/lib/gsap";
-import { FROM, LETTER, SISTER_NAME } from "@/lib/constants";
+import { FROM, LETTER, NICK } from "@/lib/constants";
 
 export default function Letter() {
   const root = useRef<HTMLElement>(null);
@@ -48,7 +48,7 @@ export default function Letter() {
   );
 
   return (
-    <section ref={root} className="relative px-4 py-24 md:py-32">
+    <section id="letter" ref={root} className="relative px-4 py-24 md:py-32">
       <article className="letter-paper relative mx-auto max-w-2xl rounded-sm bg-cream px-7 py-12 text-wine shadow-2xl shadow-black/60 md:px-16 md:py-20">
         <div
           aria-hidden
@@ -56,7 +56,7 @@ export default function Letter() {
           style={{ backgroundImage: "repeating-linear-gradient(transparent 0 35px, #f2a7b855 35px 36px)" }}
         />
         <div className="relative">
-          <p className="letter-line font-script text-5xl md:text-6xl">Dear {SISTER_NAME},</p>
+          <p className="letter-line font-script text-5xl md:text-6xl">Dear {NICK},</p>
           {LETTER.map((para, k) => (
             <p key={k} className="letter-line mt-6 font-serif text-lg leading-relaxed md:text-xl">
               {para}

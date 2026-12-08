@@ -3,14 +3,19 @@ import { useEffect, useState } from "react";
 import { ScrollTrigger } from "@/lib/gsap";
 import Envelope from "./sections/Envelope/Envelope";
 import Intro from "./sections/Intro/Intro";
+import HerPhotos from "./sections/HerPhotos/HerPhotos";
+import LoveStory from "./sections/LoveStory/LoveStory";
 import HeartPhoto from "./sections/HeartPhoto/HeartPhoto";
-import Cake from "./sections/Cake/Cake";
-import Memories from "./sections/Memories/Memories";
 import Videos from "./sections/Videos/Videos";
+import Sister from "./sections/Sister/Sister";
+import Balloons from "./sections/Balloons/Balloons";
+import Cake from "./sections/Cake/Cake";
 import Letter from "./sections/Letter/Letter";
 import Finale from "./sections/Finale/Finale";
 import MuteToggle from "./ui/MuteToggle";
 import AutoScroll from "./ui/AutoScroll";
+import ScrollProgress from "./ui/ScrollProgress";
+import PointerTrail from "./effects/PointerTrail";
 
 export default function Experience() {
   // started: envelope tapped (music on, page mounts underneath). done: envelope gone.
@@ -23,25 +28,32 @@ export default function Experience() {
   }, [done]);
 
   return (
-    <>
+    <div className="grain">
+      <PointerTrail />
       {!done && <Envelope onStart={() => setStarted(true)} onDone={() => setDone(true)} />}
       {started && (
         <main className="relative overflow-x-clip">
           <Intro />
+          <HerPhotos />
+          <LoveStory />
           <HeartPhoto />
-          <Cake />
-          <Memories />
           <Videos />
+          <Sister />
+          <Balloons />
+          <Cake />
           <Letter />
           <Finale />
         </main>
       )}
       {done && (
-        <div className="safe-pb pointer-events-none fixed right-4 bottom-0 z-40 flex flex-col gap-3">
-          <AutoScroll />
-          <MuteToggle />
-        </div>
+        <>
+          <ScrollProgress />
+          <div className="safe-pb pointer-events-none fixed right-4 bottom-0 z-40 flex flex-col gap-3">
+            <AutoScroll />
+            <MuteToggle />
+          </div>
+        </>
       )}
-    </>
+    </div>
   );
 }

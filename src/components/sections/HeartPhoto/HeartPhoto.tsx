@@ -4,7 +4,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { Heart, Sparkles } from "lucide-react";
 import { gsap, useGSAP, MQ } from "@/lib/gsap";
-import { COUPLE_PHOTOS } from "@/lib/constants";
+import { HEART_PHOTOS } from "@/lib/constants";
 import HeartWall from "./HeartWall";
 
 const SLIDE_MS = 3200;
@@ -16,7 +16,7 @@ export default function HeartPhoto() {
 
   // Cycle the couple photos inside the heart.
   useEffect(() => {
-    const id = setInterval(() => setI((v) => (v + 1) % COUPLE_PHOTOS.length), SLIDE_MS);
+    const id = setInterval(() => setI((v) => (v + 1) % HEART_PHOTOS.length), SLIDE_MS);
     return () => clearInterval(id);
   }, []);
 
@@ -68,13 +68,13 @@ export default function HeartPhoto() {
   );
 
   return (
-    <section ref={root} className="relative flex min-h-svh flex-col items-center justify-center gap-10 px-6 py-24 md:flex-row-reverse md:gap-20 md:px-[8vw]">
+    <section id="heart" ref={root} className="relative flex min-h-svh flex-col items-center justify-center gap-10 px-6 py-24 md:flex-row-reverse md:gap-20 md:px-[8vw]">
       <div className="hp-text max-w-md text-center md:text-left">
-        <p className="text-sm tracking-[0.35em] text-gold uppercase">Two hearts</p>
+        <p className="text-sm tracking-[0.35em] text-gold uppercase">Two hearts, one beat</p>
         <h2 className="mt-3 font-serif text-5xl text-cream italic md:text-7xl">You two.</h2>
         <p className="mt-5 text-lg text-blush/85">
-          Every picture of you two says the same thing: you found your person. Here&apos;s to a lifetime of
-          more of these.
+          Every picture of you two says the same thing: you found your person. Tap the heart and watch
+          your moments come together.
         </p>
         <motion.button
           type="button"
@@ -119,7 +119,7 @@ export default function HeartPhoto() {
                 transition={{ opacity: { duration: 1.1 }, scale: { duration: SLIDE_MS / 1000 + 1.2, ease: "linear" } }}
               >
                 <Image
-                  src={COUPLE_PHOTOS[i]}
+                  src={HEART_PHOTOS[i]}
                   alt="The two of them together"
                   fill
                   sizes="(min-width: 768px) 42vw, 86vw"
@@ -130,7 +130,7 @@ export default function HeartPhoto() {
             <div className="absolute inset-0 bg-gradient-to-t from-wine/40 to-transparent" />
           </div>
           {/* Preload the next photo so the crossfade never flashes. */}
-          <Image src={COUPLE_PHOTOS[(i + 1) % COUPLE_PHOTOS.length]} alt="" width={1} height={1} sizes="(min-width: 768px) 42vw, 86vw" className="sr-only" />
+          <Image src={HEART_PHOTOS[(i + 1) % HEART_PHOTOS.length]} alt="" width={1} height={1} sizes="(min-width: 768px) 42vw, 86vw" className="sr-only" />
         </button>
         <p className="mt-6 text-center text-sm tracking-[0.3em] text-blush/80 uppercase md:hidden">Tap the heart ♥</p>
       </div>

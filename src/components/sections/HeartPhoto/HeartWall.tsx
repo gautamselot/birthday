@@ -4,12 +4,17 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { X } from "lucide-react";
 import { gsap, useGSAP, MQ } from "@/lib/gsap";
-import { ALL_PHOTOS } from "@/lib/constants";
+import { HEART_PHOTOS } from "@/lib/constants";
 import { heartPoints } from "./heartPoints";
-import Lightbox from "./Lightbox";
+import Lightbox from "@/components/ui/Lightbox";
+import { lockScroll } from "@/lib/lock";
+
+// Each heart photo appears twice so the heart has enough cells to read as a heart.
+const CELLS = HEART_PHOTOS.length * 2;
+const photoFor = (k: number) => (k * 11) % HEART_PHOTOS.length; // spreads repeats apart
 
 function layout() {
-  return heartPoints(ALL_PHOTOS.length, Math.min(innerWidth * 0.94, 760), Math.min(innerHeight * 0.72, 700));
+  return heartPoints(CELLS, Math.min(innerWidth * 0.94, 760), Math.min(innerHeight * 0.72, 700));
 }
 
 /** Full-screen overlay: every photo flies in to form a heart. Hover (desktop) or tap to view. */
@@ -20,12 +25,11 @@ export default function HeartWall({ onClose }: { onClose: () => void }) {
   const closing = useRef(false);
 
   useLayoutEffect(() => {
-    const html = document.documentElement;
-    html.setAttribute("data-lock", "");
+    const unlock = lockScroll();
     const onResize = () => setLayout(layout());
     window.addEventListener("resize", onResize);
     return () => {
-      html.removeAttribute("data-lock");
+      unlock();
       window.removeEventListener("resize", onResize);
     };
   }, []);
@@ -103,12 +107,12 @@ export default function HeartWall({ onClose }: { onClose: () => void }) {
       ref={root}
       role="dialog"
       aria-modal="true"
-      aria-label="All the photos, arranged in a heart"
+      aria-label="Their photos, arranged in a heart"
       className="safe-pt safe-pb fixed inset-0 z-50 flex h-dvh flex-col items-center justify-between overflow-hidden bg-ink/95 backdrop-blur-sm"
     >
       <div className="hw-title flex w-full items-start justify-between px-5">
         <div>
-          <p className="text-xs tracking-[0.35em] text-gold uppercase">Every moment</p>
+          <p className="text-xs tracking-[0.35em] text-gold uppercase">You two</p>
           <h3 className="font-serif text-3xl text-cream italic md:text-4xl">One heart</h3>
         </div>
         <button
@@ -123,7 +127,7 @@ export default function HeartWall({ onClose }: { onClose: () => void }) {
 
       <div className="hw-heart relative flex-1 self-stretch">
         {pts.map((_, k) => {
-          const photo = k % ALL_PHOTOS.length;
+          const photo = photoFor(k);
           return (
             <div
               key={k}
@@ -138,7 +142,7 @@ export default function HeartWall({ onClose }: { onClose: () => void }) {
                 aria-label={`View photo ${photo + 1}`}
                 className="relative block size-full overflow-hidden rounded-[3px] border border-cream/70 bg-plum shadow-md shadow-black/40"
               >
-                <Image src={ALL_PHOTOS[photo]} alt="" fill sizes={`${thumb * 2}px`} className="object-cover" />
+                <Image src={HEART_PHOTOS[photo]} alt="" fill sizes={`${thumb * 2}px`} className="object-cover" />
               </motion.button>
             </div>
           );
@@ -150,7 +154,7 @@ export default function HeartWall({ onClose }: { onClose: () => void }) {
         <span className="hidden md:inline">Hover or click</span> any photo
       </p>
 
-      {open !== null && <Lightbox index={open} onChange={setOpen} onClose={() => setOpen(null)} />}
+      {open !== null && <Lightbox photos={HEART_PHOTOS} index={open} onChange={setOpen} onClose={() => setOpen(null)} />}
     </div>
   );
 }

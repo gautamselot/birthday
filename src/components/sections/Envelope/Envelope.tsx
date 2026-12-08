@@ -3,7 +3,8 @@ import { useLayoutEffect, useRef } from "react";
 import { Heart } from "lucide-react";
 import { gsap, useGSAP, MQ } from "@/lib/gsap";
 import { music } from "@/lib/audio";
-import { SISTER_NAME } from "@/lib/constants";
+import { lockScroll } from "@/lib/lock";
+import { NICK } from "@/lib/constants";
 
 type Props = { onStart: () => void; onDone: () => void };
 
@@ -15,9 +16,7 @@ export default function Envelope({ onStart, onDone }: Props) {
   useLayoutEffect(() => {
     history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
-    const html = document.documentElement;
-    html.setAttribute("data-lock", "");
-    return () => html.removeAttribute("data-lock");
+    return lockScroll();
   }, []);
 
   const { contextSafe } = useGSAP(
@@ -82,7 +81,7 @@ export default function Envelope({ onStart, onDone }: Props) {
 
       <div className="env-title env-in mb-10 text-center md:mb-14">
         <p className="text-sm tracking-[0.35em] text-rose uppercase">A little something for</p>
-        <h1 className="glow mt-2 font-script text-6xl text-cream md:text-8xl">{SISTER_NAME}</h1>
+        <h1 className="glow mt-2 font-script text-6xl text-cream md:text-8xl">{NICK}</h1>
       </div>
 
       <div className="env-in relative" style={{ perspective: 1200 }}>
