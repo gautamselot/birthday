@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { gsap, reduced } from "@/lib/gsap";
 import { burst } from "./burst";
+import { fireConfetti } from "./confetti";
 
 const GLYPHS = ["♥", "✦", "✧", "♡", "✨"];
 const COLORS = ["#ec8aa5", "#ff6f91", "#e9b45a", "#b39ddb"];
@@ -44,6 +45,7 @@ export default function PointerTrail() {
     };
     const onTap = (e: PointerEvent) => {
       if ((e.target as Element).closest("input, textarea, canvas, video")) return;
+      fireConfetti({ x: e.clientX / innerWidth, y: e.clientY / innerHeight }, 60);
       burst(e.clientX, e.clientY, { count: 12, glyphs: ["♥", "✦", "✿", "★", "♡", "✧"], colors: ["#ec8aa5", "#ff6f91", "#e9b45a", "#b39ddb", "#80cbc4"] });
     };
     window.addEventListener("pointermove", onMove, { passive: true });
