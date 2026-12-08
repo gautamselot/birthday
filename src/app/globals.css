@@ -9,7 +9,7 @@
   --color-blush: #ffdce5;
   --color-gold: #b07d32;
   --color-cream: #fffaf7;
-  --color-paper: #f9d7e1;
+  --color-paper: #fff6f3;
   --font-sans: var(--font-geist-sans);
   --font-serif: var(--font-playfair);
   --font-script: var(--font-script);
@@ -26,7 +26,7 @@ html[data-lock] {
 
 body {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
-  background: linear-gradient(180deg, #f9d7e1 0%, #f6cbd8 50%, #f9d9e2 100%);
+  background: var(--color-paper);
 }
 
 /* Heart-shaped mask for photos (works in Safari via -webkit-). */

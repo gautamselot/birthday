@@ -33,16 +33,20 @@ export default function Ambient() {
 
   return (
     <div ref={root} aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      <div className="amb-blob absolute -top-[15%] -left-[20%] size-[70vmax] rounded-full bg-[radial-gradient(circle,rgba(240,140,172,0.45),transparent_62%)]" />
-      <div className="amb-blob absolute top-[35%] -right-[25%] size-[65vmax] rounded-full bg-[radial-gradient(circle,rgba(250,180,160,0.4),transparent_62%)]" />
-      <div className="amb-blob absolute -bottom-[25%] left-[5%] size-[60vmax] rounded-full bg-[radial-gradient(circle,rgba(200,160,230,0.38),transparent_62%)]" />
+      {/* Mesh of pink washes over off-white: rose, blush, peach and a hint of lilac, with cream pockets between. */}
+      <div className="absolute inset-0 bg-[linear-gradient(160deg,#fde4ec_0%,#fff8f4_38%,#fbdbe5_70%,#fff4ef_100%)]" />
+      <div className="amb-blob absolute -top-[20%] -left-[25%] size-[75vmax] rounded-full bg-[radial-gradient(circle,rgba(244,150,180,0.55),rgba(244,150,180,0.18)_40%,transparent_66%)]" />
+      <div className="amb-blob absolute top-[10%] -right-[30%] size-[70vmax] rounded-full bg-[radial-gradient(circle,rgba(255,252,248,0.95),rgba(255,252,248,0.4)_40%,transparent_66%)]" />
+      <div className="amb-blob absolute top-[40%] -left-[20%] size-[60vmax] rounded-full bg-[radial-gradient(circle,rgba(255,200,180,0.45),transparent_64%)]" />
+      <div className="amb-blob absolute -right-[20%] -bottom-[25%] size-[70vmax] rounded-full bg-[radial-gradient(circle,rgba(236,130,165,0.5),rgba(236,130,165,0.15)_42%,transparent_66%)]" />
+      <div className="amb-blob absolute -bottom-[30%] left-[10%] size-[55vmax] rounded-full bg-[radial-gradient(circle,rgba(214,176,240,0.35),transparent_64%)]" />
       {SPARKS.map((p, i) => (
-        <span key={i} className="amb-spark absolute text-white [text-shadow:0_0_8px_#fff,0_0_14px_#f0a8c0]" style={{ left: `${p.x}%`, top: `${p.y}%`, fontSize: p.s, opacity: 0.3 }}>
+        <span key={i} className="amb-spark absolute text-[#f4a6be] [text-shadow:0_0_6px_#fff,0_0_14px_#f7b8cb]" style={{ left: `${p.x}%`, top: `${p.y}%`, fontSize: p.s, opacity: 0.3 }}>
           {p.g}
         </span>
       ))}
       {FLOATS.map((p, i) => (
-        <span key={i} className="amb-float absolute top-0 text-white/80" style={{ left: `${p.x}%`, fontSize: p.s, opacity: 0 }}>
+        <span key={i} className="amb-float absolute top-0 text-rose/70" style={{ left: `${p.x}%`, fontSize: p.s, opacity: 0 }}>
           {p.g}
         </span>
       ))}
