@@ -71,7 +71,7 @@ export default function GuidingLight() {
         style={{ background: "radial-gradient(circle at center, transparent 0, transparent 7vmax, rgba(18,7,15,0.55) 10vmax, rgba(18,7,15,0.97) 16vmax)" }}
       />
       <div className="gl-copy pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/70 to-transparent px-6 pt-32 pb-16 text-center md:pb-24">
-        <p className="gl-line text-sm tracking-[0.35em] text-gold uppercase">My big sister</p>
+        <p className="gl-line text-sm tracking-[0.35em] text-gold uppercase">My big sister · my second mother</p>
         <h2 className="gl-line mx-auto mt-3 max-w-3xl font-serif text-4xl text-cream italic md:text-7xl">
           You&apos;ve been my guiding light through the years.
         </h2>

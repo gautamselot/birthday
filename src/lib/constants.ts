@@ -61,9 +61,9 @@ export const REASONS = [
   "You always stood up for me, my fault or not.",
   "We fight like cats, but we can't live without each other.",
   "You're my big sister and my best friend.",
-  "Your laugh makes every room feel like home.",
+  "You've been like a mother to me, my second mother.",
   "You'll be the most beautiful bride in February.",
-  "You make me want to be a better person.",
+  "You're the strongest woman I know, just like Mom.",
   "You'll always be my Chaitu, no matter what.",
 ];
 
@@ -75,8 +75,11 @@ export const STOOD_UP = [
 
 export const LETTER = [
   `Happy birthday to my big sister, the one who has been my guiding light through all these years.`,
+  `You've been like a mother to me, my second mother. You've done so much for me, more than I can ever repay, and most of it you never even mentioned.`,
+  `You are the strongest woman I have ever seen, just like Mom. So strong, so understanding, and always the one who makes everything okay.`,
   `You have always stood up for me. When it was my fault, and when it wasn't. You never once asked whose fault it was before taking my side. That's just who you are.`,
   `We fight. A lot. Loudly. But we both know the truth: we can't live without each other, and I wouldn't trade a single one of those fights for anything.`,
   `This year is a big one. On 1 November you said yes, and this February I get to watch you become a bride. I'm so happy for you, and so proud of the woman you are.`,
+  `Before February comes, let's make these few days together amazing. Every laugh, every silly fight, every late-night talk. I want to soak up all of it.`,
   `Wherever life takes you next, I'll always be right behind you, the way you've always been there for me. I really, really love you, Chaitu.`,
 ];
