@@ -13,6 +13,7 @@ const script = Great_Vibes({ variable: "--font-script", subsets: ["latin"], weig
 export const metadata: Metadata = {
   title: "Happy Birthday ♥",
   description: "A little something made with love.",
+  appleWebApp: { capable: true, title: "Chaitu ♥", statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {

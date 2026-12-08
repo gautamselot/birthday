@@ -4,6 +4,7 @@ import { Heart } from "lucide-react";
 import { gsap, useGSAP, MQ } from "@/lib/gsap";
 import { music } from "@/lib/audio";
 import { lockScroll } from "@/lib/lock";
+import { enterFullscreen } from "@/lib/fullscreen";
 import { NICK } from "@/lib/constants";
 
 type Props = { onStart: () => void; onDone: () => void };
@@ -44,6 +45,7 @@ export default function Envelope({ onStart, onDone }: Props) {
   const open = contextSafe(() => {
     if (opening.current) return;
     opening.current = true;
+    enterFullscreen(); // hides the address bar where the browser allows it (needs this tap)
     music.start(); // inside the tap: allowed on iOS
     onStart();
     const reduce = matchMedia(MQ.reduce).matches;

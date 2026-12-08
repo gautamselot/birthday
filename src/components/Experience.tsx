@@ -13,6 +13,7 @@ import Cake from "./sections/Cake/Cake";
 import Letter from "./sections/Letter/Letter";
 import Finale from "./sections/Finale/Finale";
 import MuteToggle from "./ui/MuteToggle";
+import FullscreenToggle from "./ui/FullscreenToggle";
 import AutoScroll from "./ui/AutoScroll";
 import ScrollProgress from "./ui/ScrollProgress";
 import PointerTrail from "./effects/PointerTrail";
@@ -49,6 +50,7 @@ export default function Experience() {
         <>
           <ScrollProgress />
           <div className="safe-pb pointer-events-none fixed right-4 bottom-0 z-40 flex flex-col gap-3">
+            <FullscreenToggle />
             <AutoScroll />
             <MuteToggle />
           </div>
