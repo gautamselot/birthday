@@ -29,8 +29,11 @@ export const music = {
     if (!el) {
       el = new Audio("/audio/music.mp3");
       el.loop = true;
-      ctx = new AudioContext();
-      void ctx.resume();
+      // Older/in-app browsers can throw here; the envelope must still open.
+      try {
+        ctx = new AudioContext();
+        void ctx.resume();
+      } catch {}
     }
     wanted = true;
     sync();

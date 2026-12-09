@@ -12,10 +12,13 @@ export default function Ambient() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add(MQ.motion, () => {
+      // Drifting the five screen-sized washes costs phones a lot of GPU memory (iOS kills the tab); keep them still there.
+      mm.add(MQ.desktop, () => {
         gsap.utils.toArray<HTMLElement>(".amb-blob").forEach((b, k) =>
           gsap.to(b, { xPercent: k % 2 ? -18 : 20, yPercent: k % 2 ? 14 : -16, scale: 1.2, duration: 11 + k * 3, yoyo: true, repeat: -1, ease: "sine.inOut" }),
         );
+      });
+      mm.add(MQ.motion, () => {
         gsap.utils.toArray<HTMLElement>(".amb-spark").forEach((s) =>
           gsap.fromTo(s, { opacity: 0.1, scale: 0.5 }, { opacity: 0.9, scale: 1.2, rotation: 90, duration: gsap.utils.random(1.2, 2.8), delay: gsap.utils.random(0, 3), repeat: -1, yoyo: true, ease: "sine.inOut" }),
         );

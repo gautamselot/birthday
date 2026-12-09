@@ -24,6 +24,13 @@ html[data-lock] {
   overflow: hidden;
 }
 
+/* iOS Safari < 16 ignores overflow-x: clip, so slide-in elements widened the page and it wobbled sideways. */
+@supports not (overflow-x: clip) {
+  main {
+    overflow-x: hidden;
+  }
+}
+
 body {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   background: var(--color-paper);
